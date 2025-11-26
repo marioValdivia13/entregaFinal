@@ -1,0 +1,163 @@
+.user-list-container {
+    width: 100%;
+}
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.list-header h3 {
+    margin: 0;
+    color: #333;
+    font-size: 1.25rem;
+}
+
+.reload-btn {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.3s ease;
+}
+
+.reload-btn:hover:not(:disabled) {
+    background: #5a6fd8;
+}
+
+.reload-btn:disabled {
+    background: #a0a0a0;
+    cursor: not-allowed;
+}
+
+.state-loading, .state-error, .state-empty {
+    padding: 2rem;
+    text-align: center;
+    border-radius: 8px;
+    margin: 1rem 0;
+}
+
+.state-loading {
+    background: #e3f2fd;
+}
+
+.state-error {
+    background: #ffebee;
+    border: 1px solid #ffcdd2;
+}
+
+.state-empty {
+    background: #f5f5f5;
+    color: #666;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.action-btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+.action-btn.error {
+    background: #dc3545;
+    color: white;
+}
+
+.action-btn.secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.data-summary {
+    margin-bottom: 1rem;
+}
+
+.summary-text {
+    color: #666;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.table-container {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid #e1e5e9;
+}
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.user-table th {
+    background: #f8f9fa;
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 1px solid #e1e5e9;
+}
+
+.user-table td {
+    padding: 1rem;
+    border-bottom: 1px solid #e1e5e9;
+}
+
+.user-table tr:last-child td {
+    border-bottom: none;
+}
+
+.user-table tr.now-inactive {
+    background: #f8f9fa;
+    color: #666;
+}
+
+.badge-active, .badge-inactive {
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.badge-active{
+    background: #d4edda;
+    color: #155724;
+}
+
+.badge-inactive {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+@media (max-width:768px) {
+    .list-header{
+        flex-direction: column;
+        gap: 1rem;
+        align-items: stretch;
+    }
+
+    .user-table {
+        font-size: 0.9rem;
+    }
+
+    .user-table th,
+    .user-table td {
+        padding: 0.75rem 0.5rem;
+    }
+}

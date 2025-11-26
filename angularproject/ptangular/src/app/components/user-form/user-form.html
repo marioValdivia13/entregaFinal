@@ -1,0 +1,111 @@
+<div class="form-container">
+    <h3> Crear nuevo usuario</h3>
+
+    <div *ngIf="successMessage" class="alert alert-success">
+        {{ successMessage }}
+        <button class="close-btn" (click)="clearMessages()">x</button>
+    </div>
+
+    <div *ngIf="formError" class="alert alert-error">
+        {{ formError }}
+        <button class="close-btn" (click)="clearMessages()">x</button>
+    </div>
+
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()" novalidate>
+        <div class="form-group">
+            <label for="name">Nombre Completo *</label>
+            <input
+            type="text"
+            id="name"
+            formControlName="name"
+            placeholder="Carlos Perez Garcia"
+            [class.error]="hasError('name','required') || hasError('name', 'minlegth')"
+            class="form-control">
+
+            <div class="error-message" *ngIf="hasError('name','required')">
+                El nombre es obligatorio
+            </div>
+            <div class="error-message" *ngIf="hasError('name','minlegth')">
+                El nombre debe tener al menos 2 caracteres
+            </div>
+            <div class="error-message" *ngIf="hasError('name','pattern')">
+                El nombre solo puede contener letras y espacios
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email *</label>
+            <input
+            type="email"
+            id="email"
+            formControlName="email"
+            placeholder="carlos.perez@gmail.com"
+            [class.error]="hasError('email','required') || hasError('email','email')"
+            class="form-control">
+
+            <div class="error-message" *ngIf="hasError('email','required')">
+                El email es obligatorio
+            </div>
+            <div class="error-message" *ngIf="hasError('email','email')">
+                Ingrese un email valido
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="birth_date"> Fecha de nacimiento (opcional)</label>
+            <input 
+            type="date"
+            id="birth_date"
+            formControlName="birth_date"
+            class="form-control">
+            <small class="help-text">Formato: AAAA-MM-DD</small>
+        </div>
+
+        <div class="form-actions">
+            <button
+                type="submit"
+                [disabled]="dataService.loading$ | async"
+                class="btn btn-primary">
+                <span *ngIf="dataService.loading$ | async"> Procesando...</span>
+                <span *ngIf="!(dataService.loading$ | async)"> Enviar Datos</span>
+            </button>
+
+            <button
+            type="button"
+            (click)="resetForm()"
+            class="btn btn secundary">
+            Limpiar
+            </button>
+        </div>
+    </form>
+
+    <div *ngIf="resultData" class="result-container">
+        <h4> Resultados de Procesamiento:</h4>
+        <div class="result-card">
+            <div class="result-item">
+                <strong>ID de Proceso:</strong> {{ resultData.process_id }}
+            </div>
+            <div class="result-item">
+                <strong>Nombre procesado:</strong> {{ resultData.processed_name }}
+            </div>
+            <div class="result-item">
+                <strong>Email Procesado:</strong> {{ resultData.processed_email }}
+            </div>
+            <div class="result-item">
+                <strong>Puntaje:</strong>
+                <span [class]="resultData.user_score >= 70 ? 'score-high' : 'score-low'">
+                    {{ resultData.user_score }}/100
+                </span>
+            </div>
+            <div class="result-item">
+                <strong>Estado:</strong>
+                <span [class]="resultData.status == 'approved' ? 'status-approved' : 'status-pending'">
+                    {{ resultData.status == 'approved' ? 'Aprobado' : 'Revision Manual' }}
+                </span>
+            </div>
+            <div class="result-item">
+                <strong>Fecha:</strong> {{ resultData.timestamp | date:'medium' }}
+            </div>
+        </div>
+    </div>
+</div>

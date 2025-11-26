@@ -1,0 +1,56 @@
+<div class="data-list-container">
+    <div class="header">
+        <h2>Usuarios registrados</h2>
+        <button (click)="reloadData()" class="reload-btn" [disabled]="loading">
+            {{ loading ? 'Cargando...' : 'Actualizar' }}
+        </button>
+    </div>
+
+    <div *ngIf="loading" class="state-loading">
+      <div class="error-content">
+        <h4>Error al cargar los datos</h4>
+        <p>{{ error }}</p>
+        <button (click)="reloadData()" class="action-btn">Reintentar</button>
+      </div>
+    </div>
+
+    <div *ngIf="!loading && !error && data.length === 0" class="state-empty">
+      <div class="empty-content">
+        <p>No hay usuarios registrados</p>
+        <button (click)="reloadData()" class="action-btn secondary">Cargar Datos</button>
+      </div>
+    </div>
+
+    <div *ngIf="!loading && !error && data.length > 0" class="data-content">
+      <div class="data-summary">
+        <p class="summary-text">Se encontraron <strong>{{ data.length }}</strong> usuario{{ data.length > 1 ? 's' : ''}}</p>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table class="user-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Estado</th>
+            <th>Registro</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of data; trackBy: trackByFn" [class.row-inactive]="!(item.is_active ?? true)">
+            <td class="user-id">{{ item.id }}</td>
+            <td class="user-name">{{ item.name }}</td>
+            <td class="user-email">{{ item.email }}</td>
+            <td>
+              <span [class]="(item.is_active ?? true) ? 'badge-active': 'badge-inactive'">
+                {{ (item.is_active ?? true) ? 'Activo' : 'Inactivo' }}
+              </span>
+            </td>
+            <td class="user-date">{{ item.create_at | date:'dd/MM/YYYY' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+</div>
