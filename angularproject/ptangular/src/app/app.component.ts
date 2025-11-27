@@ -11,5 +11,5 @@ import { UserForm } from './components/user-form/user-form';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'Mi Aplicación Fullstack - Angular + Django';
+  title = 'App Angular + Django';
 }
