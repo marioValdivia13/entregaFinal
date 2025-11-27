@@ -5,7 +5,7 @@ Una aplicación web completa que demuestra la integración entre Angular (fronte
 - Base de datos: SQLite con modelos Django
 - Comunicación: HTTP/REST con configuración CORS
 
-- Prueba Tecnia/
+- Prueba Tecnica/
 ├── angularproject/ ## Aplicacion Angular
 │ ├── src/app/ ## Componentes y servicios
 │ └── package.json ## Dependencias Node.js
